@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Direxa.App.Pages.ActiveBindingsPage"
+    x:Name="PageRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Direxa.App.Models"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="32,24,32,24">
+        <StackPanel Spacing="16" MaxWidth="820">
+
+            <TextBlock Text="Active bindings" Style="{StaticResource TitleTextBlockStyle}"/>
+
+            <InfoBar IsOpen="True" IsClosable="True" Severity="Informational"
+                     Title="Your bound apps"
+                     Message="Every app you launch from Direxa appears here with the adapter it's pinned to. Status updates live; use Terminate to force-close one."/>
+
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Bindings}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:ActiveBinding">
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                <Grid Grid.Column="0" Width="36" Height="36" VerticalAlignment="Top">
+                                    <FontIcon Glyph="&#xE737;" FontSize="26"
+                                              Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+                                    <Image Width="36" Height="36"
+                                           Source="{x:Bind IconPath, Converter={StaticResource StringToImageSource}}"/>
+                                </Grid>
+
+                                <StackPanel Grid.Column="1" Spacing="3">
+                                    <TextBlock Text="{x:Bind AppName}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+                                </StackPanel>
+
+                                <Button Grid.Column="2" VerticalAlignment="Center"
+                                        IsEnabled="{x:Bind CanTerminate, Mode=OneWay}"
+                                        Command="{Binding ViewModel.TerminateCommand, ElementName=PageRoot}"
+                                        CommandParameter="{x:Bind}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE711;" FontSize="14"/>
+                                        <TextBlock Text="Terminate"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Empty state -->
+            <StackPanel x:Name="EmptyState" Spacing="8" HorizontalAlignment="Center" Margin="0,48,0,0">
+                <FontIcon Glyph="&#xE7C1;" FontSize="40" Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+                <TextBlock Text="Nothing bound yet" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBlock Text="Launch an app from the Launch page and it'll show up here."
+                           HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

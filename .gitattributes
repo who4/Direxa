@@ -1,0 +1,9 @@
+# Normalize line endings; let Git handle conversion.
+* text=auto
+
+# Explicitly binary assets (never normalize).
+*.png binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.pdb binary

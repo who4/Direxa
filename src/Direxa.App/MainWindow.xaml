@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Direxa.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Direxa">
+
+    <Grid x:Name="RootElement" RowDefinitions="Auto,*"
+          Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <!-- Custom draggable title bar (extended content). -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Height="48" Padding="16,0"
+              ColumnDefinitions="Auto,Auto,*">
+            <Image Grid.Column="0" Width="24" Height="24" VerticalAlignment="Center"
+                   Source="ms-appx:///Assets/logo40.png"/>
+            <TextBlock Grid.Column="1" Text="Direxa" Margin="10,0,0,0"
+                       VerticalAlignment="Center" FontWeight="SemiBold"
+                       Style="{StaticResource BodyStrongTextBlockStyle}"/>
+        </Grid>
+
+        <NavigationView x:Name="Nav" Grid.Row="1"
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="False"
+                        PaneDisplayMode="Left"
+                        IsPaneToggleButtonVisible="True"
+                        OpenPaneLength="220"
+                        SelectionChanged="OnNavSelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Launch" Tag="launch" IsSelected="True">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE768;"/></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Adapters" Tag="adapters">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE839;"/></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Active bindings" Tag="active">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE7C1;"/></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Content="About" Tag="about">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE946;"/></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <Frame x:Name="ContentFrame"/>
+        </NavigationView>
+    </Grid>
+</Window>

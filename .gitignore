@@ -1,0 +1,43 @@
+# ---- Build output ----
+[Bb]in/
+[Oo]bj/
+[Dd]ist/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ---- Visual Studio / Rider ----
+.vs/
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# ---- MSBuild / NuGet ----
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+
+# ---- C++ intermediates ----
+*.obj
+*.iobj
+*.ipdb
+*.pdb
+*.ilk
+*.tlog
+*.pch
+
+# ---- OS noise ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Local tooling ----
+.claude/
+
+# ---- Misc ----
+*.log
